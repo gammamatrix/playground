@@ -30,7 +30,7 @@ use Illuminate\Support\Carbon;
  * @property ?scalar $created_by_id
  * @property ?scalar $modified_by_id
  * @property ?scalar $owned_by_id
- * @property string $matrix
+ * @property ?array<string, mixed> $matrix
  * @property ?float $r
  * @property ?float $theta
  * @property ?float $rho

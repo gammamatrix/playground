@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
-use Laravel\Sanctum;
+use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 
 /**
  * \Playground\Models\User
@@ -37,7 +37,7 @@ use Laravel\Sanctum;
  * @property int $status
  * @property int $rank
  * @property int $size
- * @property array<string, mixed> $matrix
+ * @property ?array<string, mixed> $matrix
  * @property ?int $x
  * @property ?int $y
  * @property ?int $z
@@ -66,25 +66,25 @@ use Laravel\Sanctum;
  * @property string $description
  * @property string $image
  * @property string $avatar
- * @property string[] $abilities
- * @property array<string, mixed> $accounts
- * @property array<string, mixed> $address
- * @property array<string, mixed> $contact
- * @property array<string, mixed> $meta
- * @property array<int, array<string, mixed>> $notes
- * @property array<string, mixed> $options
- * @property array<string, mixed> $registration
- * @property string[] $roles
- * @property array<string, mixed> $permissions
- * @property string[] $privileges
- * @property array<string, mixed> $ui
+ * @property ?string[] $abilities
+ * @property ?array<string, mixed> $accounts
+ * @property ?array<string, mixed> $address
+ * @property ?array<string, mixed> $contact
+ * @property ?array<string, mixed> $meta
+ * @property ?array<int, array<string, mixed>> $notes
+ * @property ?array<string, mixed> $options
+ * @property ?array<string, mixed> $registration
+ * @property ?string[] $roles
+ * @property ?array<string, mixed> $permissions
+ * @property ?string[] $privileges
+ * @property ?array<string, mixed> $ui
  *
  * NOTE: This model does not include all available Laravel and Playground
  *       features. Read more on the Playground Wiki.
  *
  * @link https://github.com/gammamatrix/playground/wiki
  */
-class User extends Authenticatable implements Contracts\Abilities, Contracts\Admin, Contracts\Privileges, Contracts\Role, Contracts\WithMatrix, MustVerifyEmail, Sanctum\Contracts\HasApiTokens
+class User extends Authenticatable implements Contracts\Abilities, Contracts\Admin, Contracts\Privileges, Contracts\Role, Contracts\WithMatrix, MustVerifyEmail
 {
     use Concerns\Abilities;
     use Concerns\Admin;
@@ -96,7 +96,6 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
 
     use HasUuids;
     use Notifiable;
-    use Sanctum\HasApiTokens;
     use Scopes\ScopeFilterColumns;
     use Scopes\ScopeFilterDates;
     use Scopes\ScopeFilterFlags;
@@ -121,7 +120,7 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
         'status' => 0,
         'rank' => 0,
         'size' => 0,
-        'matrix' => '',
+        'matrix' => null,
         'x' => null,
         'y' => null,
         'z' => null,
@@ -159,20 +158,20 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
         'image' => '',
         'avatar' => '',
         // JSON
-        'ui' => '{}',
+        'ui' => null,
         // Abilities are shared with SPAs
-        'abilities' => '[]',
-        'accounts' => '{}',
-        'address' => '{}',
-        'contact' => '{}',
-        'meta' => '{}',
-        'notes' => '[]',
-        'options' => '{}',
-        'registration' => '{}',
-        'roles' => '[]',
-        'permissions' => '[]',
-        'privileges' => '[]',
-        'sources' => '[]',
+        'abilities' => null,
+        'accounts' => null,
+        'address' => null,
+        'contact' => null,
+        'meta' => null,
+        'notes' => null,
+        'options' => null,
+        'registration' => null,
+        'roles' => null,
+        'permissions' => null,
+        'privileges' => null,
+        'sources' => null,
     ];
 
     protected $fillable = [
@@ -281,7 +280,7 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
             'rank' => 'integer',
             'size' => 'integer',
             // Matrix
-            'matrix' => 'string',
+            'matrix' => AsArrayObject::class . ':nullable',
             'x' => 'integer',
             'y' => 'integer',
             'z' => 'integer',
