@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE coverage SYSTEM "http://cobertura.sourceforge.net/xml/coverage-04.dtd">
-<coverage line-rate="0.79674796747967" branch-rate="0" lines-covered="490" lines-valid="615" branches-covered="0" branches-valid="0" complexity="305" version="0.4" timestamp="1795979635">
+<coverage line-rate="0.79674796747967" branch-rate="0" lines-covered="490" lines-valid="615" branches-covered="0" branches-valid="0" complexity="305" version="0.4" timestamp="1795992284">
   <sources>
     <source>/app/src</source>
   </sources>
@@ -1144,6 +1144,22 @@
             <line number="347" hits="0"/>
             <line number="355" hits="0"/>
           </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="Models/User/PassportUser.php" line-rate="0" branch-rate="0" complexity="0">
+      <classes>
+        <class name="Playground\Models\User\PassportUser" filename="Models/User/PassportUser.php" line-rate="0" branch-rate="0" complexity="0">
+          <methods/>
+          <lines/>
+        </class>
+      </classes>
+    </package>
+    <package name="Models/User/SanctumUser.php" line-rate="0" branch-rate="0" complexity="0">
+      <classes>
+        <class name="Playground\Models\User\SanctumUser" filename="Models/User/SanctumUser.php" line-rate="0" branch-rate="0" complexity="0">
+          <methods/>
+          <lines/>
         </class>
       </classes>
     </package>
