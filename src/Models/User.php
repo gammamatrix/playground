@@ -16,7 +16,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
-use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 
 /**
  * \Playground\Models\User
@@ -69,6 +68,7 @@ use Illuminate\Database\Eloquent\Casts\AsArrayObject;
  * @property ?string[] $abilities
  * @property ?array<string, mixed> $accounts
  * @property ?array<string, mixed> $address
+ * @property ?array<string, mixed> $assets
  * @property ?array<string, mixed> $contact
  * @property ?array<string, mixed> $meta
  * @property ?array<int, array<string, mixed>> $notes
@@ -163,6 +163,7 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
         'abilities' => null,
         'accounts' => null,
         'address' => null,
+        'assets' => null,
         'contact' => null,
         'meta' => null,
         'notes' => null,
@@ -314,6 +315,7 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
             'abilities' => 'array',
             'accounts' => 'encrypted:array',
             'address' => 'encrypted:array',
+            'assets' => 'array',
             'contact' => 'encrypted:array',
             'meta' => 'encrypted:array',
             'notes' => 'encrypted:array',
