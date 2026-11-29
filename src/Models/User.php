@@ -280,7 +280,7 @@ class User extends Authenticatable implements Contracts\Abilities, Contracts\Adm
             'rank' => 'integer',
             'size' => 'integer',
             // Matrix
-            'matrix' => AsArrayObject::class . ':nullable',
+            'matrix' => 'array',
             'x' => 'integer',
             'y' => 'integer',
             'z' => 'integer',
